@@ -19,21 +19,21 @@ small{display:block;color:#718096;font-size:11px;margin-top:4px}
 .pill{font-size:11px;color:#075985;background:#e0f2fe;border-radius:99px;padding:5px 9px}
 .preview-wrap{margin-top:18px;padding:22px;background:linear-gradient(135deg,#eef5ff,#fff 55%,#fff0f8);border:1px solid #e6eaf1;border-radius:12px;overflow:hidden}
 .signature{width:100%;max-width:900px;margin:auto;background:#fff;border:1px solid #e7eaf0;box-shadow:0 12px 35px #15233b14;display:grid;grid-template-columns:36% 1fr;min-height:220px;overflow:hidden}
-.photo-stack{position:relative;min-height:230px;display:block;padding:0;background:transparent;overflow:hidden;isolation:isolate}
+.photo-stack{position:relative;min-height:230px;height:230px;display:block;padding:0;background:transparent;overflow:hidden;isolation:isolate}
 .photo-stage{position:absolute;inset:0;overflow:hidden;background:transparent}
 .photo-full{display:none!important}
-.photo-slice{position:absolute;inset:0;background-repeat:no-repeat;background-size:100% 100%;background-position:center;border:0;box-shadow:none;opacity:0;z-index:2;transform:translateY(0);will-change:transform,opacity}
-.photo-stage.animate .photo-slice:nth-child(2){clip-path:polygon(0 23%,24% 18%,21% 78%,0 83%);animation:panelOne 7s cubic-bezier(.22,.75,.2,1) 1 forwards}
-.photo-stage.animate .photo-slice:nth-child(3){clip-path:polygon(20% 12%,49% 8%,46% 91%,17% 96%);animation:panelTwo 7s cubic-bezier(.22,.75,.2,1) 1 forwards}
-.photo-stage.animate .photo-slice:nth-child(4){clip-path:polygon(44% 6%,73% 12%,70% 94%,41% 88%);animation:panelThree 7s cubic-bezier(.22,.75,.2,1) 1 forwards}
-.photo-stage.animate .photo-slice:nth-child(5){clip-path:polygon(69% 18%,100% 23%,100% 82%,66% 77%);animation:panelFour 7s cubic-bezier(.22,.75,.2,1) 1 forwards}
-.photo-stack:after{content:"";position:absolute;inset:-15%;background:linear-gradient(110deg,transparent 42%,#fff8 49%,#22baff44 52%,transparent 59%);transform:translateX(-110%);animation:sweep 5s ease-in-out infinite;pointer-events:none;z-index:4}
+.photo-slice{position:absolute;inset:0;background-repeat:no-repeat;background-size:cover;background-position:center center;border:0;box-shadow:none;opacity:0;z-index:2;transform:translateY(0);will-change:transform,opacity}
+.photo-stage.animate .photo-slice:nth-child(2){clip-path:polygon(2% 22%,23% 18%,20% 79%,0 83%);animation:panelOne 6.4s cubic-bezier(.2,.75,.2,1) 1 forwards}
+.photo-stage.animate .photo-slice:nth-child(3){clip-path:polygon(23% 7%,49% 4%,46% 96%,20% 99%);animation:panelTwo 6.4s cubic-bezier(.2,.75,.2,1) 1 forwards}
+.photo-stage.animate .photo-slice:nth-child(4){clip-path:polygon(48% 10%,75% 13%,72% 92%,45% 89%);animation:panelThree 6.4s cubic-bezier(.2,.75,.2,1) 1 forwards}
+.photo-stage.animate .photo-slice:nth-child(5){clip-path:polygon(74% 21%,98% 24%,100% 81%,71% 78%);animation:panelFour 6.4s cubic-bezier(.2,.75,.2,1) 1 forwards}
+.photo-stack:after{content:"";position:absolute;inset:-15%;background:linear-gradient(110deg,transparent 45%,#ffffff66 50%,#25c8ff33 53%,transparent 59%);transform:translateX(-110%);animation:sweep 2.2s ease-in-out 1 5.2s forwards;pointer-events:none;z-index:4}
 .photo-empty{position:absolute;inset:0;display:grid;place-items:center;color:#64748b;text-align:center;font-size:12px;letter-spacing:.3px;padding:20px}
-@keyframes sweep{0%,20%{transform:translateX(-110%)}75%,100%{transform:translateX(110%)}}
-@keyframes panelOne{0%,3%{transform:translateY(115%);opacity:0}19%,100%{transform:translateY(0);opacity:1}}
-@keyframes panelTwo{0%,15%{transform:translateY(-115%);opacity:0}31%,100%{transform:translateY(0);opacity:1}}
-@keyframes panelThree{0%,27%{transform:translateY(115%);opacity:0}43%,100%{transform:translateY(0);opacity:1}}
-@keyframes panelFour{0%,39%{transform:translateY(-115%);opacity:0}55%,100%{transform:translateY(0);opacity:1}}
+@keyframes sweep{to{transform:translateX(110%)}}
+@keyframes panelOne{0%{transform:translateY(115%);opacity:0}22%,100%{transform:translateY(0);opacity:1}}
+@keyframes panelTwo{0%,15%{transform:translateY(-115%);opacity:0}37%,100%{transform:translateY(0);opacity:1}}
+@keyframes panelThree{0%,30%{transform:translateY(115%);opacity:0}52%,100%{transform:translateY(0);opacity:1}}
+@keyframes panelFour{0%,45%{transform:translateY(-115%);opacity:0}67%,100%{transform:translateY(0);opacity:1}}
 .info{padding:23px 25px;min-width:0}
 .identity{display:flex;gap:13px;align-items:center;border-bottom:1px solid #e5e7eb;padding-bottom:13px}
 .logo{width:58px;height:58px;flex:0 0 58px;border-radius:12px;background:#07111e;display:grid;place-items:center;overflow:hidden;border:1px solid #dbeafe}
