@@ -22,19 +22,18 @@ small{display:block;color:#718096;font-size:11px;margin-top:4px}
 .photo-stack{position:relative;min-height:230px;display:block;padding:0;background:transparent;overflow:hidden;isolation:isolate}
 .photo-stage{position:absolute;inset:0;overflow:hidden;background:transparent}
 .photo-full{display:none!important}
-.photo-slice{position:absolute;top:50%;height:78%;width:25%;background-image:var(--hero-image);background-repeat:no-repeat;background-size:400% 100%;background-color:transparent;border:0;box-shadow:none;opacity:1;z-index:2;transform:translateY(-50%) skewX(-14deg);clip-path:polygon(17% 0,100% 0,83% 100%,0 100%);border-radius:0}
-.photo-slice:nth-child(2){left:0;height:58%;background-position:0% center;animation:slidePanel1 7s cubic-bezier(.2,.7,.2,1) 1 forwards}
-.photo-slice:nth-child(3){left:25%;height:84%;background-position:33.333% center;animation:slidePanel2 7s cubic-bezier(.2,.7,.2,1) 1 forwards}
-.photo-slice:nth-child(4){left:50%;height:100%;background-position:66.666% center;animation:slidePanel3 7s cubic-bezier(.2,.7,.2,1) 1 forwards}
-.photo-slice:nth-child(5){left:75%;height:70%;background-position:100% center;animation:slidePanel4 7s cubic-bezier(.2,.7,.2,1) 1 forwards}
+.photo-slice{position:absolute;inset:0;background-image:var(--hero-image);background-repeat:no-repeat;background-size:cover;background-position:center;border:0;box-shadow:none;opacity:0;z-index:2;transform:translateY(0);will-change:transform,opacity}
+.photo-slice:nth-child(2){clip-path:polygon(0 23%,24% 18%,21% 78%,0 83%);animation:panelOne 7s cubic-bezier(.22,.75,.2,1) 1 forwards}
+.photo-slice:nth-child(3){clip-path:polygon(20% 12%,49% 8%,46% 91%,17% 96%);animation:panelTwo 7s cubic-bezier(.22,.75,.2,1) 1 forwards}
+.photo-slice:nth-child(4){clip-path:polygon(44% 6%,73% 12%,70% 94%,41% 88%);animation:panelThree 7s cubic-bezier(.22,.75,.2,1) 1 forwards}
+.photo-slice:nth-child(5){clip-path:polygon(69% 18%,100% 23%,100% 82%,66% 77%);animation:panelFour 7s cubic-bezier(.22,.75,.2,1) 1 forwards}
 .photo-stack:after{content:"";position:absolute;inset:-15%;background:linear-gradient(110deg,transparent 42%,#fff8 49%,#22baff44 52%,transparent 59%);transform:translateX(-110%);animation:sweep 5s ease-in-out infinite;pointer-events:none;z-index:4}
 .photo-empty{position:absolute;inset:0;display:grid;place-items:center;color:#64748b;text-align:center;font-size:12px;letter-spacing:.3px;padding:20px}
 @keyframes sweep{0%,20%{transform:translateX(-110%)}75%,100%{transform:translateX(110%)}}
-@keyframes slidePanel1{0%,4%{transform:translateY(125%) skewX(-14deg);opacity:0}20%,100%{transform:translateY(-50%) skewX(-14deg);opacity:1}}
-@keyframes slidePanel2{0%,15%{transform:translateY(-150%) skewX(-14deg);opacity:0}31%,100%{transform:translateY(-50%) skewX(-14deg);opacity:1}}
-@keyframes slidePanel3{0%,26%{transform:translateY(125%) skewX(-14deg);opacity:0}42%,100%{transform:translateY(-50%) skewX(-14deg);opacity:1}}
-@keyframes slidePanel4{0%,37%{transform:translateY(-150%) skewX(-14deg);opacity:0}53%,100%{transform:translateY(-50%) skewX(-14deg);opacity:1}}
-.photo-stage.show-full .photo-slice{opacity:1}
+@keyframes panelOne{0%,3%{transform:translateY(115%);opacity:0}19%,100%{transform:translateY(0);opacity:1}}
+@keyframes panelTwo{0%,15%{transform:translateY(-115%);opacity:0}31%,100%{transform:translateY(0);opacity:1}}
+@keyframes panelThree{0%,27%{transform:translateY(115%);opacity:0}43%,100%{transform:translateY(0);opacity:1}}
+@keyframes panelFour{0%,39%{transform:translateY(-115%);opacity:0}55%,100%{transform:translateY(0);opacity:1}}
 .info{padding:23px 25px;min-width:0}
 .identity{display:flex;gap:13px;align-items:center;border-bottom:1px solid #e5e7eb;padding-bottom:13px}
 .logo{width:58px;height:58px;flex:0 0 58px;border-radius:12px;background:#07111e;display:grid;place-items:center;overflow:hidden;border:1px solid #dbeafe}
