@@ -6,8 +6,8 @@
 <style>
 :root{--ink:#111827;--muted:#64748b;--blue:#087cff;--pink:#ed168d;--line:#e5e7eb}
 *{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:var(--ink);font:15px/1.45 Inter,Arial,sans-serif}
-header{padding:22px 5vw;background:#080d18;color:#fff;border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#00aaff,#f000a8) 1}
-header h1{margin:0;font-size:22px;letter-spacing:.3px}header p{margin:5px 0 0;color:#b8c5d9}
+header{padding:18px 5vw;background:#fff;color:#111827;border-bottom:1px solid #e5e7eb}
+header h1{margin:0;font-size:22px;letter-spacing:.3px}header p{margin:5px 0 0;color:#64748b}
 main{max-width:1200px;margin:28px auto;padding:0 18px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:22px}
 .panel,.stage{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #0b1b3510}
 .panel{padding:18px;height:max-content}.panel h2,.stage h2{font-size:16px;margin:0 0 14px}
@@ -20,13 +20,13 @@ small{display:block;color:#718096;font-size:11px;margin-top:4px}
 .preview-wrap{margin-top:18px;padding:22px;background:linear-gradient(135deg,#eef5ff,#fff 55%,#fff0f8);border:1px solid #e6eaf1;border-radius:12px;overflow:hidden}
 .signature{width:100%;max-width:900px;margin:auto;background:#fff;border:1px solid #e7eaf0;box-shadow:0 12px 35px #15233b14;display:grid;grid-template-columns:36% 1fr;min-height:220px;overflow:hidden}
 .photo-stack{position:relative;min-height:230px;height:230px;display:flex;align-items:center;justify-content:center;padding:0;background:transparent;overflow:hidden;isolation:isolate}
-.photo-stage{position:relative;width:100%;max-width:210px;height:205px;margin:auto;overflow:visible;background:transparent}
+.photo-stage{position:relative;width:100%;max-width:220px;height:205px;margin:auto;overflow:visible;background:transparent}
 .photo-full{display:none!important}
-.photo-slice{position:absolute;inset:0;background-repeat:no-repeat;background-size:100% 100%;background-position:center;border:0;box-shadow:none;opacity:0;z-index:2;transform:translateY(0);will-change:transform,opacity}
-.photo-stage.animate .photo-slice:nth-child(2){clip-path:polygon(2% 14%,25% 14%,18% 86%,0 86%);animation:panelOne 6.4s cubic-bezier(.2,.75,.2,1) 1 forwards}
-.photo-stage.animate .photo-slice:nth-child(3){clip-path:polygon(26% 4%,49% 4%,42% 96%,19% 96%);animation:panelTwo 6.4s cubic-bezier(.2,.75,.2,1) 1 forwards}
-.photo-stage.animate .photo-slice:nth-child(4){clip-path:polygon(50% 7%,73% 7%,66% 93%,43% 93%);animation:panelThree 6.4s cubic-bezier(.2,.75,.2,1) 1 forwards}
-.photo-stage.animate .photo-slice:nth-child(5){clip-path:polygon(74% 15%,97% 15%,90% 85%,67% 85%);animation:panelFour 6.4s cubic-bezier(.2,.75,.2,1) 1 forwards}
+.photo-slice{position:absolute;inset:0;background-repeat:no-repeat;background-size:220px 205px;background-position:center;border:0;box-shadow:none;opacity:0;z-index:2;will-change:transform,opacity;filter:none}
+.photo-stage.animate .photo-slice:nth-child(2){clip-path:polygon(0 18%,100% 18%,70% 100%,0 100%);animation:panelOne 6.4s cubic-bezier(.2,.75,.2,1) 1 forwards}
+.photo-stage.animate .photo-slice:nth-child(3){clip-path:polygon(25% 0,100% 0,73% 100%,0 100%);animation:panelTwo 6.4s cubic-bezier(.2,.75,.2,1) 1 forwards}
+.photo-stage.animate .photo-slice:nth-child(4){clip-path:polygon(25% 0,100% 0,73% 100%,0 100%);animation:panelThree 6.4s cubic-bezier(.2,.75,.2,1) 1 forwards}
+.photo-stage.animate .photo-slice:nth-child(5){clip-path:polygon(25% 12%,100% 12%,75% 88%,0 88%);animation:panelFour 6.4s cubic-bezier(.2,.75,.2,1) 1 forwards}
 .photo-stack:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 45%,#ffffff55 50%,#25c8ff22 53%,transparent 59%);transform:translateX(-110%);animation:sweep 2.2s ease-in-out 1 5.2s forwards;pointer-events:none;z-index:4}
 .photo-empty{position:absolute;inset:0;display:grid;place-items:center;color:#64748b;text-align:center;font-size:12px;letter-spacing:.3px;padding:20px}
 @keyframes sweep{to{transform:translateX(110%)}}
@@ -97,7 +97,7 @@ button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:point
 const $=id=>document.getElementById(id);
 function loadImage(inputId,imgId,fallbackId){$(inputId).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$(imgId).src=r.result;$(imgId).style.display='block';if(fallbackId)$(fallbackId).style.display='none';};r.readAsDataURL(f);});}
 loadImage('tsFile','tsPreview','tsFallback');loadImage('nbFile','nbPreview','nbFallback');
-$('heroPhotoFile').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('कृपया JPG, PNG या WEBP फोटो चुनें।');e.target.value='';return;}const reader=new FileReader();reader.onload=()=>{const url=reader.result;const stage=$('photoStage');stage.classList.remove('animate');stage.querySelectorAll('.photo-slice').forEach(panel=>{panel.style.backgroundImage='url("'+url+'")';panel.style.backgroundSize='100% 100%';panel.style.opacity='0';});$('photoEmpty').style.display='none';void stage.offsetWidth;stage.classList.add('animate');};reader.onerror=()=>alert('फोटो लोड नहीं हो पाई। दूसरी इमेज चुनकर देखें।');reader.readAsDataURL(file);});
+$('heroPhotoFile').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('कृपया JPG, PNG या WEBP फोटो चुनें।');e.target.value='';return;}const reader=new FileReader();reader.onload=()=>{const url=reader.result;const stage=$('photoStage');stage.classList.remove('animate');stage.querySelectorAll('.photo-slice').forEach(panel=>{panel.style.backgroundImage='url("'+url+'")';panel.style.backgroundSize='220px 205px';panel.style.opacity='0';});$('photoEmpty').style.display='none';void stage.offsetWidth;stage.classList.add('animate');};reader.onerror=()=>alert('फोटो लोड नहीं हो पाई। दूसरी इमेज चुनकर देखें।');reader.readAsDataURL(file);});
 function bind(input,output,format){$(input).addEventListener('input',()=>$(output).textContent=format?format($(input).value):$(input).value);}
 bind('nameInput','namePreview',v=>{const p=v.trim().split(/\s+/);return p.length>1?p[0]+' '+p.slice(1).join(' '):v;});
 bind('roleInput','rolePreview');bind('handleInput','handlePreview');
