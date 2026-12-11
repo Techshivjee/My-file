@@ -19,14 +19,23 @@ small{display:block;color:#718096;font-size:11px;margin-top:4px}
 .pill{font-size:11px;color:#075985;background:#e0f2fe;border-radius:99px;padding:5px 9px}
 .preview-wrap{margin-top:18px;padding:22px;background:linear-gradient(135deg,#eef5ff,#fff 55%,#fff0f8);border:1px solid #e6eaf1;border-radius:12px;overflow:hidden}
 .signature{width:100%;max-width:900px;margin:auto;background:#fff;border:1px solid #e7eaf0;box-shadow:0 12px 35px #15233b14;display:grid;grid-template-columns:36% 1fr;min-height:220px;overflow:hidden}
-.photo-stack{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;padding:20px 9px;background:linear-gradient(145deg,#06152b,#0a2850 55%,#190d29);overflow:hidden}
-.photo-stack:after{content:"";position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 42%,#fff8 49%,#22baff44 52%,transparent 59%);transform:translateX(-80%);animation:sweep 5s ease-in-out infinite;pointer-events:none}
+.photo-stack{position:relative;min-height:220px;display:block;padding:0;background:linear-gradient(145deg,#06152b,#0a2850 55%,#190d29);overflow:hidden;isolation:isolate}
+.photo-stage{position:absolute;inset:0;overflow:hidden;background:linear-gradient(145deg,#0c2443,#121827 55%,#3a1450)}
+.photo-full{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;z-index:3;transition:opacity .6s ease;background:#050b16}
+.photo-slice{position:absolute;top:0;bottom:0;width:25%;background-image:var(--hero-image);background-repeat:no-repeat;background-size:400% 100%;border-right:1px solid #78dcff;box-shadow:0 0 12px #00aaff55;transform:translateY(0) skewX(-8deg);opacity:.98;z-index:2}
+.photo-slice:nth-child(2){left:0;background-position:0% center;animation:assemble1 7s ease-in-out infinite}
+.photo-slice:nth-child(3){left:25%;background-position:33.333% center;animation:assemble2 7s ease-in-out infinite}
+.photo-slice:nth-child(4){left:50%;background-position:66.666% center;animation:assemble3 7s ease-in-out infinite}
+.photo-slice:nth-child(5){left:75%;background-position:100% center;animation:assemble4 7s ease-in-out infinite}
+.photo-stack:after{content:"";position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 42%,#fff8 49%,#22baff44 52%,transparent 59%);transform:translateX(-80%);animation:sweep 5s ease-in-out infinite;pointer-events:none;z-index:5}
+.photo-empty{position:absolute;inset:0;display:grid;place-items:center;color:#b9e8ff;text-align:center;font-size:12px;letter-spacing:1px;padding:20px}
 @keyframes sweep{0%,20%{transform:translateX(-80%)}75%,100%{transform:translateX(80%)}}
-.photo{width:23%;height:150px;position:relative;transform:skew(-11deg);overflow:hidden;border:1px solid #63caff88;box-shadow:0 0 13px #00aaff55;background:linear-gradient(145deg,#0c2443,#121827 55%,#3a1450)}
-.photo:nth-child(2){height:174px}.photo:nth-child(3){height:160px}.photo:nth-child(4){height:140px}
-.photo img{width:100%;height:100%;object-fit:cover;transform:skew(11deg) scale(1.25);display:none}
-.photo .placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#b9e8ff;font-size:10px;text-align:center;padding:5px}
-.photo:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#02081788,transparent 55%);z-index:1}
+@keyframes assemble1{0%,8%{transform:translateY(-115%) skewX(-8deg)}25%,58%{transform:translateY(0) skewX(-8deg)}72%,100%{transform:translateY(-115%) skewX(-8deg)}}
+@keyframes assemble2{0%,13%{transform:translateY(115%) skewX(-8deg)}30%,58%{transform:translateY(0) skewX(-8deg)}72%,100%{transform:translateY(115%) skewX(-8deg)}}
+@keyframes assemble3{0%,18%{transform:translateY(-115%) skewX(-8deg)}35%,58%{transform:translateY(0) skewX(-8deg)}72%,100%{transform:translateY(-115%) skewX(-8deg)}}
+@keyframes assemble4{0%,23%{transform:translateY(115%) skewX(-8deg)}40%,58%{transform:translateY(0) skewX(-8deg)}72%,100%{transform:translateY(115%) skewX(-8deg)}}
+.photo-stage.show-full .photo-full{opacity:1}
+.photo-stage.show-full .photo-slice{opacity:0}
 .info{padding:23px 25px;min-width:0}
 .identity{display:flex;gap:13px;align-items:center;border-bottom:1px solid #e5e7eb;padding-bottom:13px}
 .logo{width:58px;height:58px;flex:0 0 58px;border-radius:12px;background:#07111e;display:grid;place-items:center;overflow:hidden;border:1px solid #dbeafe}
