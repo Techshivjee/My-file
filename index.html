@@ -45,18 +45,18 @@ small{display:block;color:#718096;font-size:11px;margin-top:4px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer;background:#0b72e7;color:white}button.secondary{background:#e9eef6;color:#1e293b}
 .note{font-size:12px;color:#64748b;margin-top:15px}
-@media(max-width:800px){main{grid-template-columns:1fr}.signature{grid-template-columns:1fr}.photo-stack{min-height:175px}.photo{height:125px}.photo:nth-child(2){height:145px}.info{padding:18px}.name{font-size:22px}}
+@media(max-width:800px){main{grid-template-columns:1fr}.signature{grid-template-columns:1fr}.photo-stack{min-height:175px}.info{padding:18px}.name{font-size:22px}}
 @media(max-width:430px){.preview-wrap{padding:8px}.identity{align-items:flex-start}.logo{width:48px;height:48px;flex-basis:48px}.name{font-size:19px}.brand-word{font-size:20px}}
 </style></head>
 <body>
-<header><h1>TECH SHIVJEE × NatakBox — Email Signature Studio</h1><p>अपना लोगो और चार फोटो अपलोड करें, फिर लाइव प्रीव्यू देखें।</p></header>
+<header><h1>TECH SHIVJEE × NatakBox — Email Signature Studio</h1><p>अपना लोगो और एक सिनेमैटिक फोटो अपलोड करें, फिर लाइव प्रीव्यू देखें।</p></header>
 <main>
 <aside class="panel">
 <h2>अपनी इमेज और जानकारी जोड़ें</h2>
 <label class="field"><span>TS मुख्य लोगो अपलोड करें</span><input id="tsFile" type="file" accept="image/*"><small>PNG या पारदर्शी लोगो बेहतर रहेगा।</small></label>
 <label class="field"><span>NatakBox का असली लोगो अपलोड करें</span><input id="nbFile" type="file" accept="image/*"><small>लोगो के मूल पिंक/सफेद रंगों पर कोई फ़िल्टर नहीं लगेगा।</small></label>
 <hr style="border:0;border-top:1px solid #edf0f5">
-<label class="field"><span>सिनेमैटिक फोटो 1</span><input id="photo1File" type="file" accept="image/*"></label><label class="field"><span>सिनेमैटिक फोटो 2</span><input id="photo2File" type="file" accept="image/*"></label><label class="field"><span>सिनेमैटिक फोटो 3</span><input id="photo3File" type="file" accept="image/*"></label><label class="field"><span>सिनेमैटिक फोटो 4</span><input id="photo4File" type="file" accept="image/*"></label>
+<label class="field"><span>एक सिनेमैटिक फोटो अपलोड करें</span><input id="heroPhotoFile" type="file" accept="image/*"><small>एक ही फोटो चार स्लाइडिंग हिस्सों में खुलेगी और फिर पूरी फोटो दिखाई देगी। फोटो का मूल अनुपात बना रहेगा।</small></label>
 <hr style="border:0;border-top:1px solid #edf0f5">
 <label class="field"><span>नाम</span><input id="nameInput" type="text" value="TECH SHIVJEE"></label>
 <label class="field"><span>पद</span><input id="roleInput" type="text" value="Founder | NatakBox"></label>
@@ -72,9 +72,7 @@ button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:point
 <section class="stage">
 <div class="stage-top"><h2>लाइव सिग्नेचर प्रीव्यू</h2><span class="pill">पहला ड्राफ्ट — अभी एडिटेबल</span></div>
 <div class="preview-wrap"><div class="signature" id="signature">
-<div class="photo-stack">
-<div class="photo"><img id="photo1Preview" alt=""><div class="placeholder">PHOTO 1<br>UPLOAD</div></div><div class="photo"><img id="photo2Preview" alt=""><div class="placeholder">PHOTO 2<br>UPLOAD</div></div><div class="photo"><img id="photo3Preview" alt=""><div class="placeholder">PHOTO 3<br>UPLOAD</div></div><div class="photo"><img id="photo4Preview" alt=""><div class="placeholder">PHOTO 4<br>UPLOAD</div></div>
-</div>
+<div class="photo-stack"><div class="photo-stage" id="photoStage"><div class="photo-empty" id="photoEmpty">UPLOAD ONE CINEMATIC PHOTO</div><div class="photo-slice"></div><div class="photo-slice"></div><div class="photo-slice"></div><div class="photo-slice"></div><img class="photo-full" id="heroPhotoPreview" alt="Cinematic photo"></div></div>
 <div class="info">
 <div class="identity"><div class="logo"><img id="tsPreview" alt="TS logo"><b id="tsFallback">TS</b></div><div><div class="name" id="namePreview">TECH <em>SHIVJEE</em></div><div class="role" id="rolePreview">Founder | NatakBox</div></div></div>
 <div class="brand"><img id="nbPreview" alt="NatakBox logo"><div class="brand-word" id="nbFallback">NATAK<span>BOX</span></div><div class="tagline">Stories That Move You.</div></div>
@@ -85,13 +83,13 @@ button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:point
 <div class="store"><a id="appLink" href="#">NATAKBOX APP ↗</a><a id="emailLink" href="mailto:shivjikamat869@gmail.com">✉ EMAIL</a></div>
 </div></div></div>
 <div class="actions"><button id="downloadBtn">HTML डाउनलोड करें</button><button class="secondary" id="copyBtn">सिग्नेचर कॉपी करें</button></div>
-<p class="note">नोट: यह अभी डिजाइन और प्रीव्यू स्टूडियो है। अपलोड की गई तस्वीरें इसी ब्राउज़र में प्रीव्यू के लिए दिखेंगी। फाइनल ईमेल में लोगो/फोटो को सार्वजनिक HTTPS इमेज लिंक पर होस्ट करना बेहतर होगा; Gmail/Outlook में GIF और HTML का सपोर्ट अलग-अलग हो सकता है।</p>
+<p class="note">नोट: यह अभी डिजाइन और प्रीव्यू स्टूडियो है। एक फोटो के चार हिस्से क्रम से ऊपर-नीचे स्लाइड होकर जुड़ेंगे, फिर वही पूरी फोटो दिखाई देगी। अपलोड की गई तस्वीर इसी ब्राउज़र में प्रीव्यू के लिए दिखेगी। फाइनल ईमेल में लोगो/फोटो को सार्वजनिक HTTPS इमेज लिंक पर होस्ट करना बेहतर होगा; Gmail/Outlook में GIF और HTML का सपोर्ट अलग-अलग हो सकता है।</p>
 </section></main>
 <script>
 const $=id=>document.getElementById(id);
 function loadImage(inputId,imgId,fallbackId){$(inputId).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$(imgId).src=r.result;$(imgId).style.display='block';if(fallbackId)$(fallbackId).style.display='none';};r.readAsDataURL(f);});}
 loadImage('tsFile','tsPreview','tsFallback');loadImage('nbFile','nbPreview','nbFallback');
-[1,2,3,4].forEach(n=>loadImage('photo'+n+'File','photo'+n+'Preview',null));
+$('heroPhotoFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{const url=reader.result;$('heroPhotoPreview').src=url;$('photoStage').style.setProperty('--hero-image','url("'+url+'")');$('photoEmpty').style.display='none';$('photoStage').classList.remove('show-full');setTimeout(()=>$('photoStage').classList.add('show-full'),4100);};reader.readAsDataURL(file);});
 function bind(input,output,format){$(input).addEventListener('input',()=>$(output).textContent=format?format($(input).value):$(input).value);}
 bind('nameInput','namePreview',v=>{const p=v.trim().split(/\s+/);return p.length>1?p[0]+' '+p.slice(1).join(' '):v;});
 bind('roleInput','rolePreview');bind('handleInput','handlePreview');
