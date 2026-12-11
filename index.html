@@ -22,7 +22,7 @@ small{display:block;color:#718096;font-size:11px;margin-top:4px}
 .photo-stack{position:relative;min-height:230px;display:block;padding:0;background:transparent;overflow:hidden;isolation:isolate}
 .photo-stage{position:absolute;inset:0;overflow:hidden;background:transparent}
 .photo-full{display:none!important}
-.photo-slice{position:absolute;inset:0;background-image:var(--hero-image);background-repeat:no-repeat;background-size:cover;background-position:center;border:0;box-shadow:none;opacity:0;z-index:2;transform:translateY(0);will-change:transform,opacity}
+.photo-slice{position:absolute;inset:0;background-image:var(--hero-image);background-repeat:no-repeat;background-size:100% 100%;background-position:center;border:0;box-shadow:none;opacity:0;z-index:2;transform:translateY(0);will-change:transform,opacity}
 .photo-slice:nth-child(2){clip-path:polygon(0 23%,24% 18%,21% 78%,0 83%);animation:panelOne 7s cubic-bezier(.22,.75,.2,1) 1 forwards}
 .photo-slice:nth-child(3){clip-path:polygon(20% 12%,49% 8%,46% 91%,17% 96%);animation:panelTwo 7s cubic-bezier(.22,.75,.2,1) 1 forwards}
 .photo-slice:nth-child(4){clip-path:polygon(44% 6%,73% 12%,70% 94%,41% 88%);animation:panelThree 7s cubic-bezier(.22,.75,.2,1) 1 forwards}
@@ -41,8 +41,8 @@ small{display:block;color:#718096;font-size:11px;margin-top:4px}
 .logo b{font-size:25px;color:#fff;background:linear-gradient(120deg,#fff,#08aaff);background-clip:text;-webkit-text-fill-color:transparent}
 .name{font-size:25px;line-height:1.1;font-weight:850;letter-spacing:-.6px}.name em{font-style:normal;color:#087cff}.role{font-size:14px;font-weight:700;color:#b70e72;margin-top:5px}
 .brand{display:flex;align-items:center;gap:10px;margin:12px 0 4px;flex-wrap:wrap}
-.brand img{width:45px;height:45px;object-fit:contain;display:none}
-.brand-word{font-size:24px;font-weight:900;letter-spacing:-.5px;color:#111}.brand-word span{color:#ec168b}
+.brand img{width:36px;height:36px;min-width:36px;max-width:36px;flex:0 0 36px;aspect-ratio:1/1;object-fit:cover;display:none;border-radius:50%;overflow:hidden;background:#ed168d;box-shadow:0 2px 7px #ed168d35}
+.brand-word{width:36px;height:36px;min-width:36px;flex:0 0 36px;aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;background:#ed168d;color:#fff;overflow:hidden;font-size:0;box-shadow:0 2px 7px #ed168d35}.brand-word span{color:#ec168b}
 .tagline{font-size:13px;color:#334155;font-style:italic}
 .sub{font-size:12px;color:#64748b;margin:7px 0 12px}
 .socials{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px}
@@ -96,7 +96,7 @@ button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:point
 const $=id=>document.getElementById(id);
 function loadImage(inputId,imgId,fallbackId){$(inputId).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$(imgId).src=r.result;$(imgId).style.display='block';if(fallbackId)$(fallbackId).style.display='none';};r.readAsDataURL(f);});}
 loadImage('tsFile','tsPreview','tsFallback');loadImage('nbFile','nbPreview','nbFallback');
-$('heroPhotoFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{const url=reader.result;$('heroPhotoPreview').src=url;$('photoStage').style.setProperty('--hero-image','url("'+url+'")');$('photoEmpty').style.display='none';$('photoStage').classList.remove('show-full');};reader.readAsDataURL(file);});
+$('heroPhotoFile').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('कृपया JPG, PNG या WEBP फोटो चुनें।');e.target.value='';return;}const reader=new FileReader();reader.onload=()=>{const url=reader.result;const stage=$('photoStage');stage.style.setProperty('--hero-image','url("'+url+'")');$('heroPhotoPreview').src=url;$('photoEmpty').style.display='none';stage.querySelectorAll('.photo-slice').forEach((panel)=>{panel.style.animation='none';panel.style.opacity='0';});void stage.offsetWidth;stage.querySelectorAll('.photo-slice').forEach((panel)=>{panel.style.animation='';});};reader.onerror=()=>alert('फोटो लोड नहीं हो पाई। दूसरी इमेज चुनकर देखें।');reader.readAsDataURL(file);});
 function bind(input,output,format){$(input).addEventListener('input',()=>$(output).textContent=format?format($(input).value):$(input).value);}
 bind('nameInput','namePreview',v=>{const p=v.trim().split(/\s+/);return p.length>1?p[0]+' '+p.slice(1).join(' '):v;});
 bind('roleInput','rolePreview');bind('handleInput','handlePreview');
