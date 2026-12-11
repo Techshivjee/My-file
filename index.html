@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TECH SHIVJEE × NatakBox | Email Signature Studio</title>
+<style>
+:root{--ink:#111827;--muted:#64748b;--blue:#087cff;--pink:#ed168d;--line:#e5e7eb}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:var(--ink);font:15px/1.45 Inter,Arial,sans-serif}
+header{padding:22px 5vw;background:#080d18;color:#fff;border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#00aaff,#f000a8) 1}
+header h1{margin:0;font-size:22px;letter-spacing:.3px}header p{margin:5px 0 0;color:#b8c5d9}
+main{max-width:1200px;margin:28px auto;padding:0 18px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:22px}
+.panel,.stage{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #0b1b3510}
+.panel{padding:18px;height:max-content}.panel h2,.stage h2{font-size:16px;margin:0 0 14px}
+.field{display:block;margin:12px 0}.field span{display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:5px}
+input[type=text],input[type=url],input[type=email]{width:100%;border:1px solid #d8e0eb;border-radius:8px;padding:10px;font:inherit;background:#fff}
+input[type=file]{width:100%;font-size:12px;color:#475569}
+small{display:block;color:#718096;font-size:11px;margin-top:4px}
+.stage{padding:22px;min-width:0}.stage-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pill{font-size:11px;color:#075985;background:#e0f2fe;border-radius:99px;padding:5px 9px}
+.preview-wrap{margin-top:18px;padding:22px;background:linear-gradient(135deg,#eef5ff,#fff 55%,#fff0f8);border:1px solid #e6eaf1;border-radius:12px;overflow:hidden}
+.signature{width:100%;max-width:900px;margin:auto;background:#fff;border:1px solid #e7eaf0;box-shadow:0 12px 35px #15233b14;display:grid;grid-template-columns:36% 1fr;min-height:220px;overflow:hidden}
+.photo-stack{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;padding:20px 9px;background:linear-gradient(145deg,#06152b,#0a2850 55%,#190d29);overflow:hidden}
+.photo-stack:after{content:"";position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 42%,#fff8 49%,#22baff44 52%,transparent 59%);transform:translateX(-80%);animation:sweep 5s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%,20%{transform:translateX(-80%)}75%,100%{transform:translateX(80%)}}
+.photo{width:23%;height:150px;position:relative;transform:skew(-11deg);overflow:hidden;border:1px solid #63caff88;box-shadow:0 0 13px #00aaff55;background:linear-gradient(145deg,#0c2443,#121827 55%,#3a1450)}
+.photo:nth-child(2){height:174px}.photo:nth-child(3){height:160px}.photo:nth-child(4){height:140px}
+.photo img{width:100%;height:100%;object-fit:cover;transform:skew(11deg) scale(1.25);display:none}
+.photo .placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#b9e8ff;font-size:10px;text-align:center;padding:5px}
+.photo:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#02081788,transparent 55%);z-index:1}
+.info{padding:23px 25px;min-width:0}
+.identity{display:flex;gap:13px;align-items:center;border-bottom:1px solid #e5e7eb;padding-bottom:13px}
+.logo{width:58px;height:58px;flex:0 0 58px;border-radius:12px;background:#07111e;display:grid;place-items:center;overflow:hidden;border:1px solid #dbeafe}
+.logo img{width:100%;height:100%;object-fit:contain;display:none}
+.logo b{font-size:25px;color:#fff;background:linear-gradient(120deg,#fff,#08aaff);background-clip:text;-webkit-text-fill-color:transparent}
+.name{font-size:25px;line-height:1.1;font-weight:850;letter-spacing:-.6px}.name em{font-style:normal;color:#087cff}.role{font-size:14px;font-weight:700;color:#b70e72;margin-top:5px}
+.brand{display:flex;align-items:center;gap:10px;margin:12px 0 4px;flex-wrap:wrap}
+.brand img{width:45px;height:45px;object-fit:contain;display:none}
+.brand-word{font-size:24px;font-weight:900;letter-spacing:-.5px;color:#111}.brand-word span{color:#ec168b}
+.tagline{font-size:13px;color:#334155;font-style:italic}
+.sub{font-size:12px;color:#64748b;margin:7px 0 12px}
+.socials{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px}
+.socials a{width:27px;height:27px;border-radius:7px;background:#f1f5f9;color:#152238;text-decoration:none;display:grid;place-items:center;font-size:12px;font-weight:800;border:1px solid #e2e8f0}
+.socials .handle{width:auto;background:transparent;border:0;font-size:12px;padding:0 3px;color:#12356a}
+.store{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.store a{font-size:10px;color:#fff;background:#101820;border-radius:6px;padding:7px 11px;text-decoration:none}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer;background:#0b72e7;color:white}button.secondary{background:#e9eef6;color:#1e293b}
+.note{font-size:12px;color:#64748b;margin-top:15px}
+@media(max-width:800px){main{grid-template-columns:1fr}.signature{grid-template-columns:1fr}.photo-stack{min-height:175px}.photo{height:125px}.photo:nth-child(2){height:145px}.info{padding:18px}.name{font-size:22px}}
+@media(max-width:430px){.preview-wrap{padding:8px}.identity{align-items:flex-start}.logo{width:48px;height:48px;flex-basis:48px}.name{font-size:19px}.brand-word{font-size:20px}}
+</style></head>
+<body>
+<header><h1>TECH SHIVJEE × NatakBox — Email Signature Studio</h1><p>अपना लोगो और चार फोटो अपलोड करें, फिर लाइव प्रीव्यू देखें।</p></header>
+<main>
+<aside class="panel">
+<h2>अपनी इमेज और जानकारी जोड़ें</h2>
+<label class="field"><span>TS मुख्य लोगो अपलोड करें</span><input id="tsFile" type="file" accept="image/*"><small>PNG या पारदर्शी लोगो बेहतर रहेगा।</small></label>
+<label class="field"><span>NatakBox का असली लोगो अपलोड करें</span><input id="nbFile" type="file" accept="image/*"><small>लोगो के मूल पिंक/सफेद रंगों पर कोई फ़िल्टर नहीं लगेगा।</small></label>
+<hr style="border:0;border-top:1px solid #edf0f5">
+<label class="field"><span>सिनेमैटिक फोटो 1</span><input id="photo1File" type="file" accept="image/*"></label><label class="field"><span>सिनेमैटिक फोटो 2</span><input id="photo2File" type="file" accept="image/*"></label><label class="field"><span>सिनेमैटिक फोटो 3</span><input id="photo3File" type="file" accept="image/*"></label><label class="field"><span>सिनेमैटिक फोटो 4</span><input id="photo4File" type="file" accept="image/*"></label>
+<hr style="border:0;border-top:1px solid #edf0f5">
+<label class="field"><span>नाम</span><input id="nameInput" type="text" value="TECH SHIVJEE"></label>
+<label class="field"><span>पद</span><input id="roleInput" type="text" value="Founder | NatakBox"></label>
+<label class="field"><span>ईमेल</span><input id="emailInput" type="email" value="shivjikamat869@gmail.com"></label>
+<label class="field"><span>वेबसाइट</span><input id="siteInput" type="url" placeholder="https://natakbox.com"></label>
+<label class="field"><span>सोशल मीडिया हैंडल</span><input id="handleInput" type="text" value="@TechShivjee"></label>
+<label class="field"><span>YouTube लिंक</span><input id="youtubeInput" type="url" placeholder="https://youtube.com/@..."></label>
+<label class="field"><span>Instagram लिंक</span><input id="instagramInput" type="url" placeholder="https://instagram.com/..."></label>
+<label class="field"><span>Facebook लिंक</span><input id="facebookInput" type="url" placeholder="https://facebook.com/..."></label>
+<label class="field"><span>Telegram लिंक</span><input id="telegramInput" type="url" placeholder="https://t.me/..."></label>
+<label class="field"><span>NatakBox ऐप लिंक</span><input id="appInput" type="url" placeholder="Play Store / App link"></label>
+</aside>
+<section class="stage">
+<div class="stage-top"><h2>लाइव सिग्नेचर प्रीव्यू</h2><span class="pill">पहला ड्राफ्ट — अभी एडिटेबल</span></div>
+<div class="preview-wrap"><div class="signature" id="signature">
+<div class="photo-stack">
+<div class="photo"><img id="photo1Preview" alt=""><div class="placeholder">PHOTO 1<br>UPLOAD</div></div><div class="photo"><img id="photo2Preview" alt=""><div class="placeholder">PHOTO 2<br>UPLOAD</div></div><div class="photo"><img id="photo3Preview" alt=""><div class="placeholder">PHOTO 3<br>UPLOAD</div></div><div class="photo"><img id="photo4Preview" alt=""><div class="placeholder">PHOTO 4<br>UPLOAD</div></div>
+</div>
+<div class="info">
+<div class="identity"><div class="logo"><img id="tsPreview" alt="TS logo"><b id="tsFallback">TS</b></div><div><div class="name" id="namePreview">TECH <em>SHIVJEE</em></div><div class="role" id="rolePreview">Founder | NatakBox</div></div></div>
+<div class="brand"><img id="nbPreview" alt="NatakBox logo"><div class="brand-word" id="nbFallback">NATAK<span>BOX</span></div><div class="tagline">Stories That Move You.</div></div>
+<div class="sub">Micro-Drama Entertainment Platform</div>
+<div class="socials">
+<a id="youtubeLink" href="#" title="YouTube">▶</a><a id="instagramLink" href="#" title="Instagram">◎</a><a id="facebookLink" href="#" title="Facebook">f</a><a id="telegramLink" href="#" title="Telegram">➤</a><a class="handle" id="handlePreview" href="#">@TechShivjee</a>
+</div>
+<div class="store"><a id="appLink" href="#">NATAKBOX APP ↗</a><a id="emailLink" href="mailto:shivjikamat869@gmail.com">✉ EMAIL</a></div>
+</div></div></div>
+<div class="actions"><button id="downloadBtn">HTML डाउनलोड करें</button><button class="secondary" id="copyBtn">सिग्नेचर कॉपी करें</button></div>
+<p class="note">नोट: यह अभी डिजाइन और प्रीव्यू स्टूडियो है। अपलोड की गई तस्वीरें इसी ब्राउज़र में प्रीव्यू के लिए दिखेंगी। फाइनल ईमेल में लोगो/फोटो को सार्वजनिक HTTPS इमेज लिंक पर होस्ट करना बेहतर होगा; Gmail/Outlook में GIF और HTML का सपोर्ट अलग-अलग हो सकता है।</p>
+</section></main>
+<script>
+const $=id=>document.getElementById(id);
+function loadImage(inputId,imgId,fallbackId){$(inputId).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$(imgId).src=r.result;$(imgId).style.display='block';if(fallbackId)$(fallbackId).style.display='none';};r.readAsDataURL(f);});}
+loadImage('tsFile','tsPreview','tsFallback');loadImage('nbFile','nbPreview','nbFallback');
+[1,2,3,4].forEach(n=>loadImage('photo'+n+'File','photo'+n+'Preview',null));
+function bind(input,output,format){$(input).addEventListener('input',()=>$(output).textContent=format?format($(input).value):$(input).value);}
+bind('nameInput','namePreview',v=>{const p=v.trim().split(/\s+/);return p.length>1?p[0]+' '+p.slice(1).join(' '):v;});
+bind('roleInput','rolePreview');bind('handleInput','handlePreview');
+function setLink(input,anchor,defaultHref){$(input).addEventListener('input',()=>{const v=$(input).value.trim();$(anchor).href=v||defaultHref;});}
+setLink('youtubeInput','youtubeLink','#');setLink('instagramInput','instagramLink','#');setLink('facebookInput','facebookLink','#');setLink('telegramInput','telegramLink','#');setLink('appInput','appLink','#');
+$('emailInput').addEventListener('input',()=>{$('emailLink').href='mailto:'+ $('emailInput').value;});
+$('siteInput').addEventListener('input',()=>{$('brandFallback')?.setAttribute('title',$('siteInput').value);});
+$('downloadBtn').addEventListener('click',()=>{const clone=$('signature').cloneNode(true);clone.querySelectorAll('input').forEach(x=>x.remove());const css=[...document.styleSheets].map(s=>{try{return [...s.cssRules].map(r=>r.cssText).join('\n')}catch(e){return ''}}).join('\n');const doc='<!doctype html><html><head><meta charset="utf-8"><style>'+css+'</style></head><body>'+clone.outerHTML+'</body></html>';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc],{type:'text/html'}));a.download='tech-shivjee-natakbox-signature.html';a.click();URL.revokeObjectURL(a.href);});
+$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('signature').outerHTML);$('copyBtn').textContent='कॉपी हो गया';}catch(e){$('copyBtn').textContent='कॉपी उपलब्ध नहीं';}});
+</script></body></html>
