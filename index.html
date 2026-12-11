@@ -22,19 +22,16 @@ small{display:block;color:#718096;font-size:11px;margin-top:4px}
 .photo-stack{position:relative;min-height:230px;height:230px;display:flex;align-items:center;justify-content:center;padding:0;background:transparent;overflow:hidden;isolation:isolate}
 .photo-stage{position:relative;width:100%;max-width:220px;height:205px;margin:auto;overflow:visible;background:transparent}
 .photo-full{display:none!important}
-.photo-slice{position:absolute;inset:0;background-repeat:no-repeat;background-size:100% 100%;background-position:center;border:0;box-shadow:none;opacity:0;z-index:2;will-change:transform,opacity;filter:drop-shadow(0 3px 3px #07111e55)}
-/* Four diagonal slices of ONE shared source image; no duplicate full-photo layer. */
-.photo-stage.animate .photo-slice:nth-child(2){clip-path:polygon(0 9%,27% 9%,15% 100%,0 100%);animation:panelOne 1.15s cubic-bezier(.2,.78,.18,1) 0s 1 both}
-.photo-stage.animate .photo-slice:nth-child(3){clip-path:polygon(27% 0,52% 0,40% 100%,15% 100%);animation:panelTwo 1.15s cubic-bezier(.2,.78,.18,1) 1.05s 1 both}
-.photo-stage.animate .photo-slice:nth-child(4){clip-path:polygon(52% 3%,77% 3%,65% 100%,40% 100%);animation:panelThree 1.15s cubic-bezier(.2,.78,.18,1) 2.10s 1 both}
-.photo-stage.animate .photo-slice:nth-child(5){clip-path:polygon(77% 9%,100% 9%,88% 100%,65% 100%);animation:panelFour 1.15s cubic-bezier(.2,.78,.18,1) 3.15s 1 both}
-.photo-stack:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 45%,#ffffff55 50%,#25c8ff22 53%,transparent 59%);transform:translateX(-110%);animation:sweep 2.2s ease-in-out 1 5.2s forwards;pointer-events:none;z-index:4}
+.photo-slice{position:absolute;top:9%;left:0;width:34%;height:82%;background-repeat:no-repeat;background-size:400% 100%;background-position:center;border:0;box-shadow:0 5px 13px #07111e30;opacity:0;z-index:2;will-change:transform,opacity;clip-path:polygon(19% 0,100% 0,81% 100%,0 100%)}
+.photo-stage.animate .photo-slice:nth-child(2){left:0%;top:10%;animation:panelOne 1.05s cubic-bezier(.2,.78,.18,1) 0s 1 both}
+.photo-stage.animate .photo-slice:nth-child(3){left:19%;top:2%;animation:panelTwo 1.05s cubic-bezier(.2,.78,.18,1) .82s 1 both}
+.photo-stage.animate .photo-slice:nth-child(4){left:38%;top:7%;animation:panelThree 1.05s cubic-bezier(.2,.78,.18,1) 1.64s 1 both}
+.photo-stage.animate .photo-slice:nth-child(5){left:57%;top:13%;animation:panelFour 1.05s cubic-bezier(.2,.78,.18,1) 2.46s 1 both}
 .photo-empty{position:absolute;inset:0;display:grid;place-items:center;color:#64748b;text-align:center;font-size:12px;letter-spacing:.3px;padding:20px}
-@keyframes sweep{to{transform:translateX(110%)}}
-@keyframes panelOne{from{transform:translateY(115%);opacity:0}to{transform:translateY(0);opacity:1}}
-@keyframes panelTwo{from{transform:translateY(-115%);opacity:0}to{transform:translateY(0);opacity:1}}
-@keyframes panelThree{from{transform:translateY(115%);opacity:0}to{transform:translateY(0);opacity:1}}
-@keyframes panelFour{from{transform:translateY(-115%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes panelOne{from{transform:translateY(125%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes panelTwo{from{transform:translateY(-125%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes panelThree{from{transform:translateY(125%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes panelFour{from{transform:translateY(-125%);opacity:0}to{transform:translateY(0);opacity:1}}
 @media(max-width:800px){.photo-stack{min-height:175px;height:175px}.photo-stage{height:165px;max-width:190px}}
 .info{padding:23px 25px;min-width:0}
 .identity{display:flex;gap:13px;align-items:center;border-bottom:1px solid #e5e7eb;padding-bottom:13px}
@@ -43,8 +40,8 @@ small{display:block;color:#718096;font-size:11px;margin-top:4px}
 .logo b{font-size:25px;color:#fff;background:linear-gradient(120deg,#fff,#08aaff);background-clip:text;-webkit-text-fill-color:transparent}
 .name{font-size:25px;line-height:1.1;font-weight:850;letter-spacing:-.6px}.name em{font-style:normal;color:#087cff}.role{font-size:14px;font-weight:700;color:#b70e72;margin-top:5px}
 .brand{display:flex;align-items:center;gap:10px;margin:12px 0 4px;flex-wrap:wrap}
-.brand img{width:36px;height:36px;min-width:36px;max-width:36px;flex:0 0 36px;aspect-ratio:1/1;object-fit:cover;display:none;border-radius:50%;overflow:hidden;background:#ed168d;box-shadow:0 2px 7px #ed168d35}
-.brand-word{width:36px;height:36px;min-width:36px;flex:0 0 36px;aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;background:#ed168d;color:#fff;overflow:hidden;font-size:0;box-shadow:0 2px 7px #ed168d35}.brand-word span{color:#ec168b}
+.brand img{width:30px;height:30px;min-width:30px;max-width:30px;flex:0 0 30px;aspect-ratio:1/1;object-fit:cover;display:none;border-radius:50%;overflow:hidden;background:#ed168d;box-shadow:0 2px 7px #ed168d35}
+.brand-word{width:30px;height:30px;min-width:30px;flex:0 0 30px;aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;background:#ed168d;color:#fff;overflow:hidden;font-size:0;box-shadow:0 2px 7px #ed168d35}.brand-word span{color:#ec168b}
 .tagline{font-size:13px;color:#334155;font-style:italic}
 .sub{font-size:12px;color:#64748b;margin:7px 0 12px}
 .socials{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px}
@@ -98,7 +95,7 @@ button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:point
 const $=id=>document.getElementById(id);
 function loadImage(inputId,imgId,fallbackId){$(inputId).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$(imgId).src=r.result;$(imgId).style.display='block';if(fallbackId)$(fallbackId).style.display='none';};r.readAsDataURL(f);});}
 loadImage('tsFile','tsPreview','tsFallback');loadImage('nbFile','nbPreview','nbFallback');
-$('heroPhotoFile').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('कृपया JPG, PNG या WEBP फोटो चुनें।');e.target.value='';return;}const reader=new FileReader();reader.onload=()=>{const url=reader.result;const stage=$('photoStage');stage.classList.remove('animate');stage.querySelectorAll('.photo-slice').forEach(panel=>{panel.style.backgroundImage='url("'+url+'")';panel.style.backgroundSize='100% 100%';panel.style.opacity='0';});$('photoEmpty').style.display='none';void stage.offsetWidth;stage.classList.add('animate');};reader.onerror=()=>alert('फोटो लोड नहीं हो पाई। दूसरी इमेज चुनकर देखें।');reader.readAsDataURL(file);});
+$('heroPhotoFile').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('कृपया JPG, PNG या WEBP फोटो चुनें।');e.target.value='';return;}const reader=new FileReader();reader.onload=()=>{const url=reader.result;const stage=$('photoStage');const slices=[...stage.querySelectorAll('.photo-slice')];stage.classList.remove('animate');const positions=['0%','33.333%','66.666%','100%'];slices.forEach((panel,i)=>{panel.style.backgroundImage='url("'+url+'")';panel.style.backgroundSize='400% 100%';panel.style.backgroundPosition=positions[i]+' center';panel.style.opacity='0';});$('photoEmpty').style.display='none';void stage.offsetWidth;stage.classList.add('animate');};reader.onerror=()=>alert('फोटो लोड नहीं हो पाई। दूसरी इमेज चुनकर देखें।');reader.readAsDataURL(file);});
 function bind(input,output,format){$(input).addEventListener('input',()=>$(output).textContent=format?format($(input).value):$(input).value);}
 bind('nameInput','namePreview',v=>{const p=v.trim().split(/\s+/);return p.length>1?p[0]+' '+p.slice(1).join(' '):v;});
 bind('roleInput','rolePreview');bind('handleInput','handlePreview');
