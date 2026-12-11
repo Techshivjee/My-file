@@ -23,17 +23,17 @@ small{display:block;color:#718096;font-size:11px;margin-top:4px}
 .photo-stage{position:absolute;inset:0;overflow:hidden;background:linear-gradient(145deg,#0c2443,#121827 55%,#3a1450)}
 .photo-full{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;z-index:3;transition:opacity .6s ease;background:#050b16}
 .photo-slice{position:absolute;top:0;bottom:0;width:25%;background-image:var(--hero-image);background-repeat:no-repeat;background-size:400% 100%;border-right:1px solid #78dcff;box-shadow:0 0 12px #00aaff55;transform:translateY(0) skewX(-8deg);opacity:.98;z-index:2}
-.photo-slice:nth-child(2){left:0;background-position:0% center;animation:assemble1 7s ease-in-out infinite}
-.photo-slice:nth-child(3){left:25%;background-position:33.333% center;animation:assemble2 7s ease-in-out infinite}
-.photo-slice:nth-child(4){left:50%;background-position:66.666% center;animation:assemble3 7s ease-in-out infinite}
-.photo-slice:nth-child(5){left:75%;background-position:100% center;animation:assemble4 7s ease-in-out infinite}
+.photo-slice:nth-child(2){left:0;background-position:0% center;animation:assemble1 8s ease-in-out infinite}
+.photo-slice:nth-child(3){left:25%;background-position:33.333% center;animation:assemble2 8s ease-in-out infinite}
+.photo-slice:nth-child(4){left:50%;background-position:66.666% center;animation:assemble3 8s ease-in-out infinite}
+.photo-slice:nth-child(5){left:75%;background-position:100% center;animation:assemble4 8s ease-in-out infinite}
 .photo-stack:after{content:"";position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 42%,#fff8 49%,#22baff44 52%,transparent 59%);transform:translateX(-80%);animation:sweep 5s ease-in-out infinite;pointer-events:none;z-index:5}
 .photo-empty{position:absolute;inset:0;display:grid;place-items:center;color:#b9e8ff;text-align:center;font-size:12px;letter-spacing:1px;padding:20px}
 @keyframes sweep{0%,20%{transform:translateX(-80%)}75%,100%{transform:translateX(80%)}}
-@keyframes assemble1{0%,8%{transform:translateY(-115%) skewX(-8deg)}25%,58%{transform:translateY(0) skewX(-8deg)}72%,100%{transform:translateY(-115%) skewX(-8deg)}}
-@keyframes assemble2{0%,13%{transform:translateY(115%) skewX(-8deg)}30%,58%{transform:translateY(0) skewX(-8deg)}72%,100%{transform:translateY(115%) skewX(-8deg)}}
-@keyframes assemble3{0%,18%{transform:translateY(-115%) skewX(-8deg)}35%,58%{transform:translateY(0) skewX(-8deg)}72%,100%{transform:translateY(-115%) skewX(-8deg)}}
-@keyframes assemble4{0%,23%{transform:translateY(115%) skewX(-8deg)}40%,58%{transform:translateY(0) skewX(-8deg)}72%,100%{transform:translateY(115%) skewX(-8deg)}}
+@keyframes assemble1{0%,5%{transform:translateY(115%) skewX(-8deg)}18%,66%{transform:translateY(0) skewX(-8deg)}76%,100%{transform:translateY(115%) skewX(-8deg)}}
+@keyframes assemble2{0%,15%{transform:translateY(-115%) skewX(-8deg)}28%,66%{transform:translateY(0) skewX(-8deg)}76%,100%{transform:translateY(-115%) skewX(-8deg)}}
+@keyframes assemble3{0%,25%{transform:translateY(115%) skewX(-8deg)}38%,66%{transform:translateY(0) skewX(-8deg)}76%,100%{transform:translateY(115%) skewX(-8deg)}}
+@keyframes assemble4{0%,35%{transform:translateY(-115%) skewX(-8deg)}48%,66%{transform:translateY(0) skewX(-8deg)}76%,100%{transform:translateY(-115%) skewX(-8deg)}}
 .photo-stage.show-full .photo-full{opacity:1}
 .photo-stage.show-full .photo-slice{opacity:0}
 .info{padding:23px 25px;min-width:0}
@@ -65,7 +65,7 @@ button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:point
 <label class="field"><span>TS मुख्य लोगो अपलोड करें</span><input id="tsFile" type="file" accept="image/*"><small>PNG या पारदर्शी लोगो बेहतर रहेगा।</small></label>
 <label class="field"><span>NatakBox का असली लोगो अपलोड करें</span><input id="nbFile" type="file" accept="image/*"><small>लोगो के मूल पिंक/सफेद रंगों पर कोई फ़िल्टर नहीं लगेगा।</small></label>
 <hr style="border:0;border-top:1px solid #edf0f5">
-<label class="field"><span>एक सिनेमैटिक फोटो अपलोड करें</span><input id="heroPhotoFile" type="file" accept="image/*"><small>एक ही फोटो चार स्लाइडिंग हिस्सों में खुलेगी और फिर पूरी फोटो दिखाई देगी। फोटो का मूल अनुपात बना रहेगा।</small></label>
+<label class="field"><span>एक सिनेमैटिक फोटो अपलोड करें</span><input id="heroPhotoFile" type="file" accept="image/*"><small>सिर्फ एक फोटो अपलोड होगी। वही फोटो चार बिना टेक्स्ट वाले फ्रेम में बारी-बारी से स्लाइड होगी, फिर पूरी फोटो दिखेगी।</small></label>
 <hr style="border:0;border-top:1px solid #edf0f5">
 <label class="field"><span>नाम</span><input id="nameInput" type="text" value="TECH SHIVJEE"></label>
 <label class="field"><span>पद</span><input id="roleInput" type="text" value="Founder | NatakBox"></label>
@@ -79,9 +79,9 @@ button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:point
 <label class="field"><span>NatakBox ऐप लिंक</span><input id="appInput" type="url" placeholder="Play Store / App link"></label>
 </aside>
 <section class="stage">
-<div class="stage-top"><h2>लाइव सिग्नेचर प्रीव्यू</h2><span class="pill">पहला ड्राफ्ट — अभी एडिटेबल</span></div>
+<div class="stage-top"><h2>लाइव सिग्नेचर प्रीव्यू</h2><span class="pill">फोटो एनिमेशन प्रीव्यू</span></div>
 <div class="preview-wrap"><div class="signature" id="signature">
-<div class="photo-stack"><div class="photo-stage" id="photoStage"><div class="photo-empty" id="photoEmpty">UPLOAD ONE CINEMATIC PHOTO</div><div class="photo-slice"></div><div class="photo-slice"></div><div class="photo-slice"></div><div class="photo-slice"></div><img class="photo-full" id="heroPhotoPreview" alt="Cinematic photo"></div></div>
+<div class="photo-stack"><div class="photo-stage" id="photoStage"><div class="photo-empty" id="photoEmpty">यहाँ एक फोटो अपलोड करें</div><div class="photo-slice"></div><div class="photo-slice"></div><div class="photo-slice"></div><div class="photo-slice"></div><img class="photo-full" id="heroPhotoPreview" alt="Cinematic photo"></div></div>
 <div class="info">
 <div class="identity"><div class="logo"><img id="tsPreview" alt="TS logo"><b id="tsFallback">TS</b></div><div><div class="name" id="namePreview">TECH <em>SHIVJEE</em></div><div class="role" id="rolePreview">Founder | NatakBox</div></div></div>
 <div class="brand"><img id="nbPreview" alt="NatakBox logo"><div class="brand-word" id="nbFallback">NATAK<span>BOX</span></div><div class="tagline">Stories That Move You.</div></div>
@@ -98,7 +98,7 @@ button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:point
 const $=id=>document.getElementById(id);
 function loadImage(inputId,imgId,fallbackId){$(inputId).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$(imgId).src=r.result;$(imgId).style.display='block';if(fallbackId)$(fallbackId).style.display='none';};r.readAsDataURL(f);});}
 loadImage('tsFile','tsPreview','tsFallback');loadImage('nbFile','nbPreview','nbFallback');
-$('heroPhotoFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{const url=reader.result;$('heroPhotoPreview').src=url;$('photoStage').style.setProperty('--hero-image','url("'+url+'")');$('photoEmpty').style.display='none';$('photoStage').classList.remove('show-full');setTimeout(()=>$('photoStage').classList.add('show-full'),4100);};reader.readAsDataURL(file);});
+$('heroPhotoFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{const url=reader.result;$('heroPhotoPreview').src=url;$('photoStage').style.setProperty('--hero-image','url("'+url+'")');$('photoEmpty').style.display='none';$('photoStage').classList.remove('show-full');setTimeout(()=>$('photoStage').classList.add('show-full'),3900);};reader.readAsDataURL(file);});
 function bind(input,output,format){$(input).addEventListener('input',()=>$(output).textContent=format?format($(input).value):$(input).value);}
 bind('nameInput','namePreview',v=>{const p=v.trim().split(/\s+/);return p.length>1?p[0]+' '+p.slice(1).join(' '):v;});
 bind('roleInput','rolePreview');bind('handleInput','handlePreview');
