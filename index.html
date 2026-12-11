@@ -22,11 +22,11 @@ small{display:block;color:#718096;font-size:11px;margin-top:4px}
 .photo-stack{position:relative;min-height:230px;height:230px;display:flex;align-items:center;justify-content:center;padding:0;background:#071629;overflow:hidden;isolation:isolate}
 .photo-stage{position:relative;width:100%;max-width:260px;height:205px;margin:auto;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#102d50 0%,#071629 68%);isolation:isolate}
 .photo-full{display:none!important}
-.photo-slice{position:absolute;top:9%;height:82%;width:29%;background-repeat:no-repeat;background-size:400% 100%;border:1px solid rgba(50,174,255,.58);box-shadow:0 0 12px rgba(0,153,255,.18);opacity:0;z-index:2;will-change:transform,opacity;clip-path:polygon(25% 0,100% 0,75% 100%,0 100%)}
-.photo-slice:nth-child(2){left:-2%;background-position:0% center}
-.photo-slice:nth-child(3){left:22%;background-position:33.333% center}
-.photo-slice:nth-child(4){left:46%;background-position:66.666% center}
-.photo-slice:nth-child(5){left:70%;background-position:100% center}
+.photo-slice{position:absolute;width:27%;background-repeat:no-repeat;background-size:400% 100%;border:1px solid rgba(50,174,255,.62);box-shadow:0 0 13px rgba(0,153,255,.2);opacity:0;z-index:2;will-change:transform,opacity;clip-path:polygon(24% 0,100% 0,76% 100%,0 100%);background-color:#0b2340}
+.photo-slice:nth-child(2){left:0%;top:24%;height:58%;background-position:0% center}
+.photo-slice:nth-child(3){left:19%;top:8%;height:84%;background-position:33.333% center}
+.photo-slice:nth-child(4){left:43%;top:15%;height:73%;background-position:66.666% center}
+.photo-slice:nth-child(5){left:67%;top:29%;height:55%;background-position:100% center}
 .photo-stage.animate .photo-slice:nth-child(2){animation:stripUp 4.8s cubic-bezier(.22,.75,.2,1) 0s infinite}
 .photo-stage.animate .photo-slice:nth-child(3){animation:stripDown 4.8s cubic-bezier(.22,.75,.2,1) .55s infinite}
 .photo-stage.animate .photo-slice:nth-child(4){animation:stripUp 4.8s cubic-bezier(.22,.75,.2,1) 1.1s infinite}
