@@ -20,17 +20,17 @@ small{display:block;color:#718096;font-size:11px;margin-top:4px}
 .preview-wrap{margin-top:18px;padding:22px;background:#fff;border:1px solid #e6eaf1;border-radius:12px;overflow:hidden}
 .signature{width:100%;max-width:900px;margin:auto;background:#fff;border:1px solid #e7eaf0;box-shadow:0 12px 35px #15233b14;display:grid;grid-template-columns:36% 1fr;min-height:220px;overflow:hidden}
 .photo-stack{position:relative;min-height:230px;height:230px;display:flex;align-items:center;justify-content:center;padding:0;background:#fff;overflow:hidden;isolation:isolate}
-.photo-stage{position:relative;width:100%;max-width:260px;height:205px;margin:auto;overflow:hidden;background:transparent;isolation:isolate}
+.photo-stage{position:relative;width:100%;max-width:300px;height:220px;margin:auto;overflow:hidden;background:transparent;isolation:isolate}
 .photo-full{display:none!important}
-.photo-slice{position:absolute;top:0;height:100%;width:31%;background-repeat:no-repeat;background-size:400% 100%;border:0;box-shadow:none;opacity:0;z-index:2;will-change:transform,opacity;background-color:transparent;clip-path:polygon(28% 0,100% 0,72% 100%,0 100%)}
-.photo-slice:nth-child(2){left:-3%;background-position:0% center;z-index:2}
-.photo-slice:nth-child(3){left:20%;background-position:33.333% center;z-index:4;clip-path:polygon(25% 0,100% 0,75% 100%,0 100%)}
-.photo-slice:nth-child(4){left:44%;background-position:66.666% center;z-index:3}
-.photo-slice:nth-child(5){left:68%;background-position:100% center;z-index:2;clip-path:polygon(25% 0,100% 0,75% 100%,0 100%)}
-.photo-stage.animate .photo-slice:nth-child(2){animation:stripUp 4.8s cubic-bezier(.22,.75,.2,1) 0s infinite}
-.photo-stage.animate .photo-slice:nth-child(3){animation:stripDown 4.8s cubic-bezier(.22,.75,.2,1) .55s infinite}
-.photo-stage.animate .photo-slice:nth-child(4){animation:stripUp 4.8s cubic-bezier(.22,.75,.2,1) 1.1s infinite}
-.photo-stage.animate .photo-slice:nth-child(5){animation:stripDown 4.8s cubic-bezier(.22,.75,.2,1) 1.65s infinite}
+/* Three sharply angled photo shards, staggered like the reference signature */
+.photo-slice{position:absolute;top:0;height:100%;background-repeat:no-repeat;background-size:300% 100%;border:0;box-shadow:none;opacity:0;z-index:2;will-change:transform,opacity;background-color:transparent;clip-path:polygon(28% 0,100% 0,72% 100%,0 100%)}
+.photo-slice:nth-child(2){left:5%;top:19%;width:27%;height:62%;background-position:0% center;z-index:2}
+.photo-slice:nth-child(3){left:25%;top:5%;width:48%;height:90%;background-position:50% center;z-index:4;clip-path:polygon(24% 0,100% 0,76% 100%,0 100%)}
+.photo-slice:nth-child(4){left:64%;top:31%;width:27%;height:55%;background-position:100% center;z-index:3}
+.photo-stage.animate .photo-slice:nth-child(2){animation:stripUp 5.4s cubic-bezier(.22,.75,.2,1) 0s infinite}
+.photo-stage.animate .photo-slice:nth-child(3){animation:stripDown 5.4s cubic-bezier(.22,.75,.2,1) .45s infinite}
+.photo-stage.animate .photo-slice:nth-child(4){animation:stripUp 5.4s cubic-bezier(.22,.75,.2,1) .9s infinite}
+.photo-stage .photo-slice:nth-child(5){display:none}
 .photo-empty{position:absolute;inset:0;display:grid;place-items:center;color:#65758b;text-align:center;font-size:12px;letter-spacing:.3px;padding:20px}
 @keyframes stripUp{0%{transform:translateY(115%);opacity:0}18%,78%{transform:translateY(0);opacity:1}100%{transform:translateY(-115%);opacity:0}}
 @keyframes stripDown{0%{transform:translateY(-115%);opacity:0}18%,78%{transform:translateY(0);opacity:1}100%{transform:translateY(115%);opacity:0}}
@@ -80,7 +80,7 @@ button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:point
 <section class="stage">
 <div class="stage-top"><h2>लाइव सिग्नेचर प्रीव्यू</h2><span class="pill">फोटो एनिमेशन प्रीव्यू</span></div>
 <div class="preview-wrap"><div class="signature" id="signature">
-<div class="photo-stack"><div class="photo-stage" id="photoStage"><div class="photo-empty" id="photoEmpty">यहाँ एक फोटो अपलोड करें</div><div class="photo-slice"></div><div class="photo-slice"></div><div class="photo-slice"></div><div class="photo-slice"></div><img class="photo-full" id="heroPhotoPreview" alt="Cinematic photo"></div></div>
+<div class="photo-stack"><div class="photo-stage" id="photoStage"><div class="photo-empty" id="photoEmpty">यहाँ एक फोटो अपलोड करें</div><div class="photo-slice"></div><div class="photo-slice"></div><div class="photo-slice"></div><img class="photo-full" id="heroPhotoPreview" alt="Cinematic photo"></div></div>
 <div class="info">
 <div class="identity"><div class="logo"><img id="tsPreview" alt="TS logo"><b id="tsFallback">TS</b></div><div><div class="name" id="namePreview">TECH <em>SHIVJEE</em></div><div class="role" id="rolePreview">Founder | NatakBox</div></div></div>
 <div class="brand"><img id="nbPreview" alt="NatakBox logo"><div class="brand-word" id="nbFallback">NATAK<span>BOX</span></div><div class="tagline">Stories That Move You.</div></div>
@@ -97,7 +97,7 @@ button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:point
 const $=id=>document.getElementById(id);
 function loadImage(inputId,imgId,fallbackId){$(inputId).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$(imgId).src=r.result;$(imgId).style.display='block';if(fallbackId)$(fallbackId).style.display='none';};r.readAsDataURL(f);});}
 loadImage('tsFile','tsPreview','tsFallback');loadImage('nbFile','nbPreview','nbFallback');
-$('heroPhotoFile').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('कृपया JPG, PNG या WEBP फोटो चुनें।');e.target.value='';return;}const reader=new FileReader();reader.onload=()=>{const url=reader.result;const stage=$('photoStage');const slices=[...stage.querySelectorAll('.photo-slice')];stage.classList.remove('animate');slices.forEach(panel=>{panel.style.backgroundImage='url("'+url+'")';panel.style.backgroundSize='400% 100%';panel.style.opacity='0';});$('photoEmpty').style.display='none';void stage.offsetWidth;stage.classList.add('animate');};reader.onerror=()=>alert('फोटो लोड नहीं हो पाई। दूसरी इमेज चुनकर देखें।');reader.readAsDataURL(file);});
+$('heroPhotoFile').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('कृपया JPG, PNG या WEBP फोटो चुनें।');e.target.value='';return;}const reader=new FileReader();reader.onload=()=>{const url=reader.result;const stage=$('photoStage');const slices=[...stage.querySelectorAll('.photo-slice')];stage.classList.remove('animate');slices.forEach(panel=>{panel.style.backgroundImage='url("'+url+'")';panel.style.backgroundSize='300% 100%';panel.style.opacity='0';});$('photoEmpty').style.display='none';void stage.offsetWidth;stage.classList.add('animate');};reader.onerror=()=>alert('फोटो लोड नहीं हो पाई। दूसरी इमेज चुनकर देखें।');reader.readAsDataURL(file);});
 function bind(input,output,format){$(input).addEventListener('input',()=>$(output).textContent=format?format($(input).value):$(input).value);}
 bind('nameInput','namePreview',v=>{const p=v.trim().split(/\s+/);return p.length>1?p[0]+' '+p.slice(1).join(' '):v;});
 bind('roleInput','rolePreview');bind('handleInput','handlePreview');
