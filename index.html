@@ -22,11 +22,11 @@ small{display:block;color:#718096;font-size:11px;margin-top:4px}
 .photo-stack{position:relative;min-height:230px;height:230px;display:flex;align-items:center;justify-content:center;padding:0;background:#fff;overflow:hidden;isolation:isolate}
 .photo-stage{position:relative;width:100%;max-width:260px;height:205px;margin:auto;overflow:hidden;background:transparent;isolation:isolate}
 .photo-full{display:none!important}
-.photo-slice{position:absolute;inset:0;width:100%;height:100%;background-repeat:no-repeat;background-size:100% 100%;background-position:center;border:0;box-shadow:none;opacity:0;z-index:2;will-change:transform,opacity;background-color:transparent}
-.photo-slice:nth-child(2){clip-path:polygon(17% 18%,34% 18%,23% 82%,6% 82%);z-index:2}
-.photo-slice:nth-child(3){clip-path:polygon(36% 7%,56% 7%,43% 93%,23% 93%);z-index:4}
-.photo-slice:nth-child(4){clip-path:polygon(57% 0%,77% 0%,62% 81%,42% 81%);z-index:3}
-.photo-slice:nth-child(5){clip-path:polygon(77% 15%,94% 15%,80% 75%,63% 75%);z-index:2}
+.photo-slice{position:absolute;top:0;height:100%;width:31%;background-repeat:no-repeat;background-size:400% 100%;border:0;box-shadow:none;opacity:0;z-index:2;will-change:transform,opacity;background-color:transparent;clip-path:polygon(28% 0,100% 0,72% 100%,0 100%)}
+.photo-slice:nth-child(2){left:-3%;background-position:0% center;z-index:2}
+.photo-slice:nth-child(3){left:20%;background-position:33.333% center;z-index:4;clip-path:polygon(25% 0,100% 0,75% 100%,0 100%)}
+.photo-slice:nth-child(4){left:44%;background-position:66.666% center;z-index:3}
+.photo-slice:nth-child(5){left:68%;background-position:100% center;z-index:2;clip-path:polygon(25% 0,100% 0,75% 100%,0 100%)}
 .photo-stage.animate .photo-slice:nth-child(2){animation:stripUp 4.8s cubic-bezier(.22,.75,.2,1) 0s infinite}
 .photo-stage.animate .photo-slice:nth-child(3){animation:stripDown 4.8s cubic-bezier(.22,.75,.2,1) .55s infinite}
 .photo-stage.animate .photo-slice:nth-child(4){animation:stripUp 4.8s cubic-bezier(.22,.75,.2,1) 1.1s infinite}
@@ -64,7 +64,7 @@ button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:point
 <label class="field"><span>TS मुख्य लोगो अपलोड करें</span><input id="tsFile" type="file" accept="image/*"><small>PNG या पारदर्शी लोगो बेहतर रहेगा।</small></label>
 <label class="field"><span>NatakBox का असली लोगो अपलोड करें</span><input id="nbFile" type="file" accept="image/*"><small>लोगो के मूल पिंक/सफेद रंगों पर कोई फ़िल्टर नहीं लगेगा।</small></label>
 <hr style="border:0;border-top:1px solid #edf0f5">
-<label class="field"><span>एक सिनेमैटिक फोटो अपलोड करें</span><input id="heroPhotoFile" type="file" accept="image/*"><small>सिर्फ एक फोटो अपलोड होगी। वही पूरी फोटो चार अलग-अलग तिरछी पट्टियों में कटेगी; पट्टियाँ अलग ऊँचाई और चौड़ाई में बारी-बारी से ऊपर-नीचे स्लाइड होंगी।</small></label>
+<label class="field"><span>एक सिनेमैटिक फोटो अपलोड करें</span><input id="heroPhotoFile" type="file" accept="image/*"><small>सिर्फ एक फोटो अपलोड होगी। फोटो चार तिरछी पट्टियों में बँटेगी। हर पट्टी में फोटो का अगला हिस्सा दिखेगा, ताकि चेहरा और शरीर जुड़ा हुआ नजर आए।</small></label>
 <hr style="border:0;border-top:1px solid #edf0f5">
 <label class="field"><span>नाम</span><input id="nameInput" type="text" value="TECH SHIVJEE"></label>
 <label class="field"><span>पद</span><input id="roleInput" type="text" value="Founder | NatakBox"></label>
@@ -91,13 +91,13 @@ button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:point
 <div class="store"><a id="appLink" href="#">NATAKBOX APP ↗</a><a id="emailLink" href="mailto:shivjikamat869@gmail.com">✉ EMAIL</a></div>
 </div></div></div>
 <div class="actions"><button id="downloadBtn">HTML डाउनलोड करें</button><button class="secondary" id="copyBtn">सिग्नेचर कॉपी करें</button></div>
-<p class="note">नोट: यह अभी डिजाइन और प्रीव्यू स्टूडियो है। एक ही फोटो चार तिरछी, अलग-अलग आकार की पट्टियों में दिखेगी; पहली और तीसरी नीचे से ऊपर, दूसरी और चौथी ऊपर से नीचे स्मूदली स्लाइड होंगी। अपलोड की गई तस्वीर इसी ब्राउज़र में प्रीव्यू के लिए दिखेगी। फाइनल ईमेल में लोगो/फोटो को सार्वजनिक HTTPS इमेज लिंक पर होस्ट करना बेहतर होगा; Gmail/Outlook में GIF और HTML का सपोर्ट अलग-अलग हो सकता है।</p>
+<p class="note">नोट: यह अभी डिजाइन और प्रीव्यू स्टूडियो है। एक ही फोटो चार तिरछी पट्टियों में सही क्रम से जुड़ेगी; पट्टियाँ बारी-बारी से ऊपर-नीचे स्मूदली स्लाइड होंगी। अपलोड की गई तस्वीर इसी ब्राउज़र में प्रीव्यू के लिए दिखेगी। फाइनल ईमेल में लोगो/फोटो को सार्वजनिक HTTPS इमेज लिंक पर होस्ट करना बेहतर होगा; Gmail/Outlook में GIF और HTML का सपोर्ट अलग-अलग हो सकता है।</p>
 </section></main>
 <script>
 const $=id=>document.getElementById(id);
 function loadImage(inputId,imgId,fallbackId){$(inputId).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$(imgId).src=r.result;$(imgId).style.display='block';if(fallbackId)$(fallbackId).style.display='none';};r.readAsDataURL(f);});}
 loadImage('tsFile','tsPreview','tsFallback');loadImage('nbFile','nbPreview','nbFallback');
-$('heroPhotoFile').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('कृपया JPG, PNG या WEBP फोटो चुनें।');e.target.value='';return;}const reader=new FileReader();reader.onload=()=>{const url=reader.result;const stage=$('photoStage');const slices=[...stage.querySelectorAll('.photo-slice')];stage.classList.remove('animate');slices.forEach(panel=>{panel.style.backgroundImage='url("'+url+'")';panel.style.backgroundSize='100% 100%';panel.style.backgroundPosition='center';panel.style.opacity='0';});$('photoEmpty').style.display='none';void stage.offsetWidth;stage.classList.add('animate');};reader.onerror=()=>alert('फोटो लोड नहीं हो पाई। दूसरी इमेज चुनकर देखें।');reader.readAsDataURL(file);});
+$('heroPhotoFile').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('कृपया JPG, PNG या WEBP फोटो चुनें।');e.target.value='';return;}const reader=new FileReader();reader.onload=()=>{const url=reader.result;const stage=$('photoStage');const slices=[...stage.querySelectorAll('.photo-slice')];stage.classList.remove('animate');slices.forEach(panel=>{panel.style.backgroundImage='url("'+url+'")';panel.style.backgroundSize='400% 100%';panel.style.opacity='0';});$('photoEmpty').style.display='none';void stage.offsetWidth;stage.classList.add('animate');};reader.onerror=()=>alert('फोटो लोड नहीं हो पाई। दूसरी इमेज चुनकर देखें।');reader.readAsDataURL(file);});
 function bind(input,output,format){$(input).addEventListener('input',()=>$(output).textContent=format?format($(input).value):$(input).value);}
 bind('nameInput','namePreview',v=>{const p=v.trim().split(/\s+/);return p.length>1?p[0]+' '+p.slice(1).join(' '):v;});
 bind('roleInput','rolePreview');bind('handleInput','handlePreview');
